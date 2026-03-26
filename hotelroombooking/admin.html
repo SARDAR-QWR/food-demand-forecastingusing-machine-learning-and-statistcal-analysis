@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Room Bookings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Room Bookings</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Room</th>
+            </tr>
+        </thead>
+        <tbody id="data"></tbody>
+    </table>
+</div>
+
+<script>
+fetch("RoomServlet")
+.then(res => {
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+})
+.then(data => {
+    console.log("DATA FROM BACKEND:", data); // 🔥 DEBUG
+    let tbody = document.getElementById("data");
+    tbody.innerHTML = "";
+
+    data.forEach(r => {
+        tbody.innerHTML += `
+        <tr>
+            <td>${r.id}</td>
+            <td>${r.student}</td>
+            <td>${r.room}</td>
+        </tr>`;
+    });
+})
+.catch(err => console.error("FETCH ERROR:", err));
+</script>
+
+</body>
+</html>
